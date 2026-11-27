@@ -1,0 +1,8 @@
+#!/bin/sh
+# Start the agent for the logged-in user; otherwise it starts at next login.
+uid=$(stat -f %u /dev/console)
+[ "$uid" -eq 0 ] && exit 0
+launchctl bootout "gui/$uid/local.savetonotes" 2>/dev/null
+sleep 1
+launchctl bootstrap "gui/$uid" /Library/LaunchAgents/local.savetonotes.plist
+exit 0
