@@ -16,6 +16,11 @@
 
 No dialog, and Notes stays in the background.
 
+<div align="center">
+<a href="https://bakhod1r.github.io/quicksavetonotes/intro.mp4"><img src="docs/intro.jpg" width="720" alt="Watch the 21-second intro video"></a>
+<br><a href="https://bakhod1r.github.io/quicksavetonotes/intro.mp4">▶ Watch the 21-second intro</a>
+</div>
+
 Settings open in a small popover under the menu bar icon.
 
 ## Install with Homebrew
