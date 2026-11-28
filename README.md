@@ -16,12 +16,39 @@
 
 No dialog, and Notes stays in the background.
 
+```sh
+brew tap bakhod1r/tap
+brew trust --cask bakhod1r/tap/savetonotes
+brew install --cask savetonotes
+```
+
 <div align="center">
 <a href="https://bakhod1r.github.io/quicksavetonotes/intro.mp4"><img src="docs/intro.jpg" width="720" alt="Watch the 21-second intro video"></a>
 <br><a href="https://bakhod1r.github.io/quicksavetonotes/intro.mp4">▶ Watch the 21-second intro</a>
 </div>
 
-Settings open in a small popover under the menu bar icon.
+## Features
+
+**Capture**
+- Save the selection from any app with a double tap of Shift, Command, Option or Control, with Control-I, or with your own shortcut.
+- **Save Selection** in the right-click menu of the icon.
+- The clipboard is restored after a capture, or keeps a copy if you choose.
+
+**Organize**
+- One running **SaveToNotes** note, or a new note each time.
+- Headings by app, site and file (for example a PDF), with the date above each entry.
+- Template presets and placeholders: `{text}` `{date}` `{time}` `{weekday}` `{iso}` `{app}` `{title}` `{file}` `{site}` `{url}`.
+- A template editor with a live preview.
+
+**Control**
+- Undo and Redo, plus a global undo shortcut (**Control-Option-Z**, changeable).
+- Duplicates are skipped; only fingerprints of saved text are stored.
+- The result appears under the menu bar icon, for example **Saved to Notes (2)**.
+- Clear warnings when Accessibility or Notes access is missing.
+
+**Light and private**
+- Native Swift, no third-party dependencies.
+- No network requests.
 
 ## Install with Homebrew
 
@@ -31,13 +58,13 @@ brew trust --cask bakhod1r/tap/savetonotes
 brew install --cask savetonotes
 ```
 
-Then follow the permission steps below. Upgrade with `brew upgrade --cask savetonotes`, remove with `brew uninstall --cask savetonotes` (`--zap` also removes settings and logs).
+Then grant the [permissions](#permissions). Upgrade with `brew upgrade --cask savetonotes`, remove with `brew uninstall --cask savetonotes` (`--zap` also removes settings and logs).
 
 ## Install from the package
 
-Download `SaveToNotes-1.1.0.pkg` from [Releases](https://github.com/bakhod1r/quicksavetonotes/releases) and open it. The package is not notarized, so macOS blocks it the first time: open System Settings > Privacy & Security and choose **Open Anyway**.
+Download `SaveToNotes-<version>.pkg` from the [latest release](https://github.com/bakhod1r/quicksavetonotes/releases/latest) and open it. The package is not notarized, so macOS blocks it the first time: open System Settings > Privacy & Security and choose **Open Anyway**.
 
-After installing, enable **SaveToNotes** in Privacy & Security > Accessibility. On first use, allow it to control **Notes**. Requires macOS 13 or newer.
+Requires macOS 13 or newer. Then grant the [permissions](#permissions).
 
 Remove a copy installed from source first (see Uninstall), because both use the same agent name. Package installs live in `/Applications` and `/Library/LaunchAgents`.
 
@@ -53,10 +80,7 @@ cd quicksavetonotes
 ./install.sh
 ```
 
-Then:
-
-1. Enable **SaveToNotes** in System Settings > Privacy & Security > Accessibility.
-2. On first use, allow SaveToNotes to control **Notes**.
+Then grant the [permissions](#permissions).
 
 ### Stable signing (optional)
 
@@ -70,6 +94,18 @@ It lists its changes and asks before making them: it adds the **SaveToNotes Loca
 
 ```sh
 security delete-identity -t -c "SaveToNotes Local" ~/Library/Keychains/login.keychain-db
+```
+
+## Permissions
+
+1. Enable **SaveToNotes** in System Settings > Privacy & Security > **Accessibility**.
+2. On first use, allow it to control **Notes**.
+
+**After an upgrade** the Accessibility switch may look on while the app still has no access, because the package is signed ad hoc. Remove the old **SaveToNotes** entry with **−** and add the app again, or run:
+
+```sh
+tccutil reset Accessibility local.savetonotes
+launchctl kickstart -k gui/$(id -u)/local.savetonotes
 ```
 
 ## Usage
@@ -104,7 +140,7 @@ A short message under the menu bar icon shows the result, for example **Saved to
 
 ## How it works
 
-A small background agent watches for the shortcut and reads the selection through the Accessibility API. If the app does not offer it that way, the agent sends Command-C and then restores the previous clipboard. The text is saved through AppleScript. Turn on **Keep copy in clipboard** under **General** to leave the selected text in the clipboard as well (off by default). If the template uses `{url}` or `{site}`, it also reads the page address of the focused window through the Accessibility API; the address is saved in the note and not logged. It makes no network requests.
+A small background agent watches for the shortcut and reads the selection through the Accessibility API. If the app does not offer it that way, the agent sends Command-C and then restores the previous clipboard. The text is saved through AppleScript. Turn on **Keep copy in clipboard** under **General** to leave the selected text in the clipboard as well (off by default). When grouping is on, or the template needs them, it also reads the page address, window title and document name of the focused window through the Accessibility API. What ends up in the entry is saved in the note and not logged. It makes no network requests.
 
 ## Limitations
 
@@ -122,11 +158,27 @@ Log: `~/Library/Logs/SaveToNotes.log`, capped at 512 KB; the previous one is kep
 
 ## Uninstall
 
+Homebrew install:
+
+```sh
+brew uninstall --cask savetonotes
+```
+
+Source install:
+
 ```sh
 launchctl bootout gui/$(id -u)/local.savetonotes
 ```
 
 Then move `~/Applications/SaveToNotes.app` and `~/Library/LaunchAgents/local.savetonotes.plist` to the Trash.
+
+Package install without Homebrew:
+
+```sh
+launchctl bootout gui/$(id -u)/local.savetonotes
+sudo mv /Applications/SaveToNotes.app /Library/LaunchAgents/local.savetonotes.plist ~/.Trash/
+sudo pkgutil --forget local.savetonotes
+```
 
 ## License
 
