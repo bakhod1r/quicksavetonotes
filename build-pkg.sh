@@ -2,7 +2,7 @@
 # Build a universal, unsigned installer: build/SaveToNotes-<version>.pkg
 set -eu
 cd "$(dirname "$0")"
-VERSION="${1:-1.1.0}"
+VERSION="${1:-1.2.0}"
 rm_safe() { [ ! -e "$1" ] || mv "$1" "$(mktemp -d)/"; }
 rm_safe build
 ROOT=build/root

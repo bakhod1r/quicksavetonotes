@@ -68,7 +68,7 @@ Requires macOS 13 or newer. Then grant the [permissions](#permissions).
 
 Remove a copy installed from source first (see Uninstall), because both use the same agent name. Package installs live in `/Applications` and `/Library/LaunchAgents`.
 
-To build the package yourself: `./build-pkg.sh 1.1.0`
+To build the package yourself: `./build-pkg.sh 1.2.0`
 
 ## Install from source
 
@@ -122,7 +122,7 @@ Selections are appended to one note titled **SaveToNotes**; deleting or moving t
 
 **Undo Last Save** and **Redo** on **General** remove the last entry and put it back. They work until the app quits, and leave the note alone if it was edited after the save. Undoing a save that created a note moves that note to Recently Deleted. **Control-Option-Z** undoes the last save from any app; **Change…** under the buttons records another combination and **Remove** turns it off.
 
-**Skip duplicates** (on by default) leaves out text that was already saved. The app stores only fingerprints of the last 500 selections, not the text; **Forget Saved History** clears them. In **One note** mode they are also cleared when that note has been deleted or moved.
+**Skip duplicates** (on by default) leaves out text that was already saved. When the entry includes `{url}`, only the same text from the same page is a duplicate, so one error message saved from two pages keeps both addresses (with **Group by app and site** on, entries do not include `{url}`). The app stores only fingerprints of the last 500 selections, not the text; **Forget Saved History** clears them. In **One note** mode they are also cleared when that note has been deleted or moved.
 
 To add details to each entry, choose a preset on the **Template** tab: for example **Quote** or **Journal** (**Text Only** is the default). For your own format, edit the text and press **Save**; a preview with sample values is shown below it. Use `{text}`, `{date}`, `{time}`, `{app}`, `{site}` (host of the page address, without `www.`), `{url}` and `{file}`. **Reset to Default** returns to **Text Only**. The template can also be set from Terminal:
 

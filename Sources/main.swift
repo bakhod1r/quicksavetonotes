@@ -132,10 +132,10 @@ func saveFailed() {
 }
 
 // selection is the text as it was selected, without the date and other template values that change every time
-func save(_ text: String, selection: String, source origin: String? = nil) {
+func save(_ text: String, selection: String, page: String = "", source origin: String? = nil) {
     let append = UserDefaults.standard.object(forKey: "append") as? Bool ?? true
     let skip = UserDefaults.standard.object(forKey: "skipDuplicates") as? Bool ?? true
-    let entry = fingerprint(selection)
+    let entry = fingerprint(selection, page: page)
     var history = UserDefaults.standard.stringArray(forKey: "savedHashes") ?? []
     if skip && history.contains(entry) {
         // when Notes cannot tell, the selection still counts as saved
@@ -243,6 +243,7 @@ func capture() {
     let values = context(for: grouped ? "{site} {file}" : template)
     waitForModifiers(until: .now() + 2) { text in
         save(render(template, values.merging(["text": text]) { $1 }), selection: text,
+             page: template.contains("{url}") ? values["url"] ?? "" : "",
              source: grouped ? sourceName(values) : nil)
     }
 }

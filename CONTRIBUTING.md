@@ -30,7 +30,7 @@ swiftc Sources/Core.swift Tests/main.swift -o "$out/tests" && "$out/tests"
 ## Build the package
 
 ```sh
-./build-pkg.sh 1.1.0
+./build-pkg.sh 1.2.0
 ```
 
 This creates a universal (arm64 and x86_64), unsigned `build/SaveToNotes-<version>.pkg`. An existing `build` directory is moved to a temporary directory first.

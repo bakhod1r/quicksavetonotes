@@ -80,6 +80,9 @@ check(taps(tap(100, 0.35) + tap(100.9), DoubleTap(tapLimit: 0.5, gapLimit: 1)), 
 
 check(fingerprint("a\r\nb") == fingerprint("  a\nb\n"), true, "same text, same fingerprint")
 check(fingerprint("a") == fingerprint("A"), false, "case matters")
+check(fingerprint("a", page: "") == fingerprint("a"), true, "no page, text only")
+check(fingerprint("a", page: "u") == fingerprint("a\n", page: "u"), true, "same text, same page")
+check(fingerprint("a", page: "u") == fingerprint("a", page: "v"), false, "same text, another page")
 check(remembering("a", in: ["a", "b"]), ["b", "a"], "a repeat moves to the end")
 check(remembering("c", in: ["a", "b"], limit: 2), ["b", "c"], "the oldest entry is dropped")
 

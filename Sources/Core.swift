@@ -102,8 +102,10 @@ func notesProblem(_ code: Int, otherwise: String) -> String {
 }
 
 // stands for a saved selection, so that its text does not have to be stored
-func fingerprint(_ text: String) -> String {
-    let normalized = text.trimmingCharacters(in: .whitespacesAndNewlines).replacingOccurrences(of: "\r\n", with: "\n")
+// page is the address written with the entry: the same text from another page is not a duplicate
+func fingerprint(_ text: String, page: String = "") -> String {
+    var normalized = text.trimmingCharacters(in: .whitespacesAndNewlines).replacingOccurrences(of: "\r\n", with: "\n")
+    if !page.isEmpty { normalized += "\0" + page }
     return SHA256.hash(data: Data(normalized.utf8)).map { String(format: "%02x", $0) }.joined()
 }
 

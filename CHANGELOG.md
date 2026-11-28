@@ -4,6 +4,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-11-28
+
+### Changed
+
+- "Skip duplicates": when the template has `{url}`, the same text from another page is saved too.
+
 ## [1.1.0] - 2026-11-28
 
 ### Added
@@ -56,6 +62,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Save selected text to Apple Notes with double Shift.
 
-[Unreleased]: https://github.com/bakhod1r/quicksavetonotes/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/bakhod1r/quicksavetonotes/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/bakhod1r/quicksavetonotes/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/bakhod1r/quicksavetonotes/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/bakhod1r/quicksavetonotes/releases/tag/v1.0.0

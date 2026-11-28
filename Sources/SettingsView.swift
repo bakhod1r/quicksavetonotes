@@ -78,7 +78,7 @@ struct SettingsView: View {
             option("Group by app and site", "A centered heading when the app or site changes, and the date above each entry.", $model.groupBySource)
         }
         Divider()
-        option("Skip duplicates", "Text that was already saved is not added again.", $model.skipDuplicates)
+        option("Skip duplicates", "Saved text is not added again. With {url}, each page counts separately.", $model.skipDuplicates)
         if model.skipDuplicates {
             Button("Forget Saved History") { model.forgetHistory() }.disabled(!model.hasHistory).padding(.leading, 20)
         }
