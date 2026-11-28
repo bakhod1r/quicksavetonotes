@@ -1,0 +1,27 @@
+name: build
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          out="$(mktemp -d)"
+          swiftc Sources/Core.swift Tests/main.swift -o "$out/tests"
+          "$out/tests"
+      - run: ./build-pkg.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SaveToNotes-pkg
+          path: build/*.pkg
+          if-no-files-found: error

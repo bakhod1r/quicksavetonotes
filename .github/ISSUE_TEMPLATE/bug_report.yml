@@ -1,0 +1,48 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Include what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: SaveToNotes version or commit
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Install method
+      options:
+        - Package (.pkg)
+        - From source (install.sh)
+    validations:
+      required: true
+  - type: input
+    id: context
+    attributes:
+      label: Shortcut and app where the text was selected
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: From ~/Library/Logs/SaveToNotes.log. Remove personal information.
+      render: text

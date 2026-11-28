@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaveToNotes: double Shift to Apple Notes</title>
+<meta name="description" content="Select text on your Mac, press Shift twice, and it becomes a note in Apple Notes.">
+<link rel="icon" href="icon.svg">
+<style>
+:root{--bg:#fbfbfd;--fg:#1d1d1f;--muted:#6e6e73;--card:#fff;--line:#e3e3e8;--accent:#ffd54a;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#111113;--fg:#f5f5f7;--muted:#a1a1a6;--card:#1c1c1f;--line:#2e2e33}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:0 20px 64px}
+header{text-align:center;padding:72px 0 48px}
+header img{width:104px;height:104px}
+h1{font-size:clamp(34px,7vw,54px);line-height:1.1;letter-spacing:-.02em;margin:20px 0 12px}
+h2{margin:48px 0 16px;font-size:26px}
+p.lead{color:var(--muted);font-size:20px;margin:0 auto 28px;max-width:520px}
+a{color:inherit}
+.btn{display:inline-block;padding:12px 24px;margin:6px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--line)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:#1d1d1f}
+kbd{font:600 15px ui-monospace,Menlo,monospace;padding:4px 12px;border:1px solid var(--line);border-bottom-width:3px;border-radius:8px;background:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-size:14px}
+li{margin-bottom:6px}
+footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;color:var(--muted);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <img src="icon.svg" alt="">
+  <h1>Select. Shift, Shift.<br>Saved.</h1>
+  <p class="lead">Turn selected text on your Mac into an entry in Apple Notes. No dialog, no app switching.</p>
+  <a class="btn main" href="https://github.com/bakhod1r/quicksavetonotes/releases/latest">Download for macOS</a>
+  <a class="btn" href="https://github.com/bakhod1r/quicksavetonotes">View source</a>
+  <p class="lead" style="font-size:14px;margin-top:12px">macOS 13 or newer · Apple Silicon and Intel</p>
+</header>
+
+<h2>How to use it</h2>
+<div class="grid">
+  <div class="card"><h3>1. Select text</h3><p>Highlight text in the app you are working in.</p></div>
+  <div class="card"><h3>2. Tap Shift twice</h3><p><kbd>⇧ Shift</kbd> <kbd>⇧ Shift</kbd></p></div>
+  <div class="card"><h3>3. Done</h3><p>The text is added to your SaveToNotes note. Your clipboard is left as it was, unless you choose to keep a copy.</p></div>
+</div>
+
+<p>Prefer other keys? Click the menu bar icon and choose double Shift, Command, Option or Control, Control-I or your own combination in the settings.</p>
+<p>Templates can add the date, time, app name and page link to each entry; the link depends on the browser exposing it. <a href="https://github.com/bakhod1r/quicksavetonotes/blob/main/Sources/main.swift">See the source</a>.</p>
+
+<h2>Install</h2>
+<ol>
+  <li>Download the <code>.pkg</code> and open it.</li>
+  <li>The package is not notarized. When macOS blocks it, open System Settings &gt; Privacy &amp; Security and choose <strong>Open Anyway</strong>.</li>
+  <li>Enable <strong>SaveToNotes</strong> in Privacy &amp; Security &gt; Accessibility.</li>
+  <li>On first use, allow it to control <strong>Notes</strong>.</li>
+</ol>
+<p>Or build from source:</p>
+<pre><code>git clone https://github.com/bakhod1r/quicksavetonotes.git
+cd quicksavetonotes
+./install.sh</code></pre>
+
+<h2>Good to know</h2>
+<ul>
+  <li>No network requests. To detect the shortcut, it watches modifier keys, key presses and clicks, and records none of them.</li>
+  <li>Apps that already use double Shift, such as JetBrains IDEs, react to it too.</li>
+  <li>Some editors copy the whole line when nothing is selected.</li>
+  <li>Appending rewrites the SaveToNotes note, so attachments or checklists added to it by hand may be lost.</li>
+  <li>Plain text only. In some apps, clipboard managers may record the selection.</li>
+</ul>
+<footer><a href="https://github.com/bakhod1r/quicksavetonotes/issues">Report a problem</a> · Not affiliated with Apple.</footer>
+</main>
+</body>
+</html>

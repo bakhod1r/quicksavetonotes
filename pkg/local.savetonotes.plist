@@ -4,6 +4,6 @@
 <key>Label</key><string>local.savetonotes</string>
 <key>ProgramArguments</key><array><string>/Applications/SaveToNotes.app/Contents/MacOS/SaveToNotes</string></array>
 <key>RunAtLoad</key><true/>
-<key>KeepAlive</key><true/>
+<key>KeepAlive</key><dict><key>SuccessfulExit</key><false/></dict>
 <key>LimitLoadToSessionType</key><string>Aqua</string>
 </dict></plist>
