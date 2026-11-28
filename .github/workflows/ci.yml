@@ -1,0 +1,84 @@
+# one workflow: test and build on every change, release on v* tags, publish docs from main
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: [v*]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test
+        run: |
+          out="$(mktemp -d)"
+          swiftc Sources/Core.swift Tests/main.swift -o "$out/tests"
+          "$out/tests"
+      - name: Build package
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            version="${GITHUB_REF_NAME#v}"
+            ./build-pkg.sh "$version"
+            # the cask for this release, to be copied to the Homebrew tap
+            scripts/update-cask.sh "build/SaveToNotes-$version.pkg"
+          else
+            ./build-pkg.sh
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SaveToNotes
+          path: |
+            build/*.pkg
+            packaging/homebrew/savetonotes.rb
+          if-no-files-found: error
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: SaveToNotes
+          path: dist
+      - run: gh release create "$TAG" "dist/build/SaveToNotes-${TAG#v}.pkg" dist/packaging/homebrew/savetonotes.rb --verify-tag --title "SaveToNotes ${TAG#v}" --generate-notes
+
+  pages:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: true
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deployment
+        uses: actions/deploy-pages@v4

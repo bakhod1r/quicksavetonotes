@@ -119,6 +119,12 @@ struct DoubleTap {
     private var downAt: TimeInterval?
     private var lastTap: TimeInterval = 0
 
+    // spelled out, because older compilers make the memberwise one private along with the state
+    init(tapLimit: TimeInterval = 0.3, gapLimit: TimeInterval = 0.4) {
+        self.tapLimit = tapLimit
+        self.gapLimit = gapLimit
+    }
+
     mutating func reset() { downAt = nil; lastTap = 0 }
 
     // takes every watched event and returns true when it completes a double tap
