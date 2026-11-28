@@ -1,6 +1,6 @@
 cask "savetonotes" do
-  version "1.0.0"
-  sha256 "a841295c7ec6595cf7dea89905f337a6f32b6bb17a2664b40742b4afcc6595a5"
+  version "1.1.0"
+  sha256 "42a71b8a4be283b7fc6f200a5f286a7d9a6c93434d93901c3d7d620410653ff5"
 
   url "https://github.com/bakhod1r/quicksavetonotes/releases/download/v#{version}/SaveToNotes-#{version}.pkg"
   name "SaveToNotes"
